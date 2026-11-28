@@ -42,3 +42,6 @@ next-env.d.ts
 
 # supabase CLI local link state (project ref, pooler host). Not app config.
 supabase/.temp/
+
+# Ad media assets (stock b-roll, brand kit for Grok's edits) — not code
+ad-media/
