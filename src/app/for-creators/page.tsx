@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Wallet, ShieldCheck, TrendingUp, IdCard, BadgeCheck, Check } from "lucide-react";
 import { LandingNav } from "@/components/landing/landing-nav";
+import { FireEvent } from "@/components/analytics/fire-event";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
@@ -59,6 +60,7 @@ export default function ForCreatorsPage() {
         }}
       />
       <LandingNav ctaLabel="Become a creator" ctaHref={SIGNUP} />
+      <FireEvent name="ViewContent" params={{ content_type: "landing", content_name: "for_creators" }} />
       <main className="flex-1">
         {/* Hero */}
         <Container className="pt-3 sm:pt-6">

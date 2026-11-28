@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ShieldCheck, BadgeCheck, Wallet, MessageSquare, Sparkles, Check } from "lucide-react";
 import { LandingNav } from "@/components/landing/landing-nav";
+import { FireEvent } from "@/components/analytics/fire-event";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
@@ -58,6 +59,7 @@ export default function ForBrandsPage() {
         }}
       />
       <LandingNav ctaLabel="Post a brief" ctaHref={SIGNUP} />
+      <FireEvent name="ViewContent" params={{ content_type: "landing", content_name: "for_brands" }} />
       <main className="flex-1">
         {/* Hero */}
         <Container className="pt-3 sm:pt-6">

@@ -86,6 +86,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
   // Carried through /auth/callback; the server re-validates it with safeNext.
   const rawNext = params.get("next");
   const nextParam = rawNext && rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : null;
+  // Role-aware sign-up copy: someone arriving from a creator ad/link should see
+  // creator language, not generic or brand-leaning copy (and vice versa).
+  const signupCopy =
+    roleParam === "creator"
+      ? { h: "Get paid for the content you make", s: "Join free as a creator, keep 100% of your rate, and get paid next-day." }
+      : roleParam === "brand"
+        ? { h: "Hire real, verified creators", s: "Post a brief free and only pay for work you approve." }
+        : { h: "Create your account", s: "Join UGCOrigin, it only takes a minute." };
   const [email, setEmail] = useState("");
   const [sentTo, setSentTo] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
@@ -172,12 +180,10 @@ export function AuthForm({ mode }: { mode: Mode }) {
   return (
     <div className="w-full max-w-sm">
       <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
-        {mode === "signup" ? "Create your account" : "Welcome back"}
+        {mode === "signup" ? signupCopy.h : "Welcome back"}
       </h1>
       <p className="mt-1.5 text-sm text-ink-2">
-        {mode === "signup"
-          ? "Join UGCOrigin, it only takes a minute."
-          : "Log in to your UGCOrigin account."}
+        {mode === "signup" ? signupCopy.s : "Log in to your UGCOrigin account."}
       </p>
 
       {providers.length > 0 && (
